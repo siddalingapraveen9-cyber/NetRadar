@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "netradar"
+version = "5.0.0"
+description = "Network observatory and forensic investigation platform"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+keywords = ["network", "topology", "observability", "forensics"]
+
+dependencies = []           # stdlib only; psutil is optional
+
+[project.optional-dependencies]
+bandwidth = ["psutil>=5.9"]
+dev = ["pytest>=7"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["netradar*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
